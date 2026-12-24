@@ -3,131 +3,203 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA SIGNALS — Futures Intelligence</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA — Institutional Trading Terminal</title>
 <style>
-:root {
- --bg:#07100d; --panel:#0d1914; --line:#1c3528;
- --text:#e8f5ed; --muted:#8ba596;
- --green:#35e58b; --red:#ff6575; --yellow:#f4c95d;
+:root{
+ --bg:#080c0b;--panel:#101714;--panel2:#141e19;
+ --line:#25362d;--green:#35e58b;--gold:#d8b66a;
+ --red:#ff6575;--text:#edf5ef;--muted:#81958a;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font:15px/1.5 Arial,sans-serif
-}
-.wrap{max-width:1200px;margin:auto;padding:25px 18px}
-.top,.head{display:flex;justify-content:space-between;
- align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
-.logo span,h1 span{color:var(--green)}
-.status{color:var(--green);font-size:12px}
-h1{font-size:clamp(30px,5vw,50px);margin:35px 0 10px}
-.muted,small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0}
-.box,.panel{background:var(--panel);border:1px solid var(--line);
- border-radius:14px;padding:17px}
-.box strong{display:block;font-size:22px;margin-top:5px}
-.panel{margin-top:17px}
-.head{margin-bottom:15px}
-h2{font-size:19px;margin:0}
-select,input,button{
- background:#09150f;color:var(--text);border:1px solid #294535;
- border-radius:8px;padding:10px;font-size:14px
-}
-button{color:var(--green);cursor:pointer}
-.chart{height:480px;overflow:hidden;border-radius:10px}
+body{margin:0;background:var(--bg);color:var(--text);
+ font:14px Inter,Arial,sans-serif}
+button,input,select{font:inherit}
+button,select,input{background:#101a14;color:var(--text);
+ border:1px solid var(--line);border-radius:8px;padding:10px}
+button{cursor:pointer}
+button:hover{border-color:var(--green);color:var(--green)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;flex-shrink:0;background:#0c120f;
+ border-right:1px solid var(--line);padding:25px 17px}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--green)}
+.brand-sub{font-size:10px;letter-spacing:3px;color:var(--gold);margin-top:5px}
+.nav-title{font-size:10px;color:var(--muted);letter-spacing:2px;
+ margin:38px 10px 12px}
+.nav a{display:block;text-decoration:none;color:#9bad9f;
+ padding:13px 12px;border-radius:9px;margin:5px 0}
+.nav a.active,.nav a:hover{background:#17251c;color:var(--green)}
+.nav a span{margin-right:10px}
+.side-bottom{margin-top:60px;padding:14px;background:#111d16;
+ border:1px solid var(--line);border-radius:12px}
+.side-bottom b{color:var(--green)}
+.main{flex:1;min-width:0;padding:25px 30px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);
+ padding-bottom:18px}
+.crumb{color:var(--muted);font-size:12px}
+.live{color:var(--green);font-size:11px;letter-spacing:1px}
+.live:before{content:"";display:inline-block;width:7px;height:7px;
+ background:var(--green);border-radius:50%;margin-right:8px;
+ box-shadow:0 0 10px var(--green)}
+h1{font-size:30px;margin:27px 0 5px;letter-spacing:-1px}
+.subtitle{color:var(--muted);margin:0 0 24px}
+.gold{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.box,.panel{background:linear-gradient(145deg,#121c16,#0e1511);
+ border:1px solid var(--line);border-radius:13px}
+.box{padding:18px}
+.box small{color:var(--muted);font-size:11px}
+.box strong{display:block;font-size:23px;margin-top:12px}
+.panel{padding:19px;margin-top:17px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;margin-bottom:17px}
+h2{font-size:14px;letter-spacing:1px;margin:0}
+.eyebrow{font-size:10px;color:var(--gold);letter-spacing:2px;
+ margin-bottom:7px}
+.chart{height:470px;overflow:hidden;border-radius:9px;background:#0b120e}
 iframe{width:100%;height:100%;border:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.signal{background:#09150f;border:1px solid var(--line);
- border-radius:12px;padding:15px}
-.signal h3{margin-top:0}
-.tag{color:var(--green);font-weight:bold}
-.short{color:var(--red)}.wait{color:var(--yellow)}
+.signal{background:#0c1510;border:1px solid var(--line);
+ border-radius:12px;padding:17px}
+.signal h3{margin:0 0 15px;font-size:16px}
+.tag{font-size:11px;color:var(--green);background:#153323;
+ padding:5px 9px;border-radius:5px;margin-left:6px}
+.short{color:var(--red);background:#351b22}
+.wait{color:var(--gold);background:#302819}
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.metric{background:#13231a;padding:9px;border-radius:7px}
-.metric small{display:block}
-.metric b{font-size:13px;overflow-wrap:anywhere}
-table{width:100%;border-collapse:collapse;min-width:500px}
-th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
-th{color:var(--muted)}
+.metric{background:#142019;padding:10px;border-radius:7px}
+.metric small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.metric b{font-size:12px;overflow-wrap:anywhere}
+.tablewrap{overflow:auto;max-height:430px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:13px 11px;border-bottom:1px solid #1d2b23}
+th{color:var(--muted);font-size:11px;font-weight:500}
 tbody tr{cursor:pointer}
-tbody tr:hover{background:#14271c}
-.tablewrap{overflow:auto;max-height:450px}
+tbody tr:hover{background:#17251c}
 .green{color:var(--green)}.red{color:var(--red)}
-.note{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:750px){
- .grid{grid-template-columns:1fr 1fr}
- .cards{grid-template-columns:1fr}
- .chart{height:380px}
+.note{font-size:11px;color:var(--muted);line-height:1.6}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+.search{width:190px}
+@media(max-width:950px){
+ .sidebar{width:190px}.main{padding:20px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+ .layout{display:block}.sidebar{width:100%;padding:15px}
+ .nav-title,.side-bottom{display:none}
+ .nav{display:flex;overflow:auto;gap:5px;margin-top:15px}
+ .nav a{white-space:nowrap;margin:0;padding:10px}
+ .main{padding:17px}
+ h1{font-size:25px}.cards{grid-template-columns:1fr}
+ .chart{height:360px}.stats{gap:8px}.box{padding:13px}
+ .box strong{font-size:19px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="layout">
 
-<div class="top">
- <div class="logo">NEXORA <span>SIGNALS</span></div>
- <div class="status" id="connection">● CONNECTING...</div>
-</div>
+<aside class="sidebar">
+ <div class="logo">NEXORA<span>.</span></div>
+ <div class="brand-sub">TRADING INTELLIGENCE</div>
 
-<h1>Trade with a <span>clearer view.</span></h1>
-<p class="muted">Market data, advanced charts and signal research — in one workspace.</p>
+ <div class="nav-title">WORKSPACE</div>
+ <nav class="nav">
+  <a class="active" href="#overview"><span>◈</span>Overview</a>
+  <a href="#chart-section"><span>▥</span>Live Charts</a>
+  <a href="#signals-section"><span>⌁</span>Signals</a>
+  <a href="#markets-section"><span>◉</span>Markets</a>
+ </nav>
 
-<div class="grid">
- <div class="box"><small>Tracked Futures Pairs</small><strong id="pairCount">Loading</strong></div>
- <div class="box"><small>Selected Market</small><strong id="selected">BTCUSDT</strong></div>
- <div class="box"><small>Live Mark Price</small><strong id="price">Loading</strong></div>
- <div class="box"><small>24h Change</small><strong id="change">Loading</strong></div>
-</div>
+ <div class="side-bottom">
+  <small class="note">MARKET CONNECTION</small>
+  <p><b>● Binance Futures</b></p>
+  <small class="note">Public market data</small>
+ </div>
+</aside>
 
-<section class="panel">
- <div class="head">
-  <h2>ADVANCED CHART · <span id="chartTitle">BTCUSDT</span></h2>
-  <div>
-   <select id="pair"><option>BTCUSDT</option></select>
-   <select id="tf">
-    <option value="1">1m</option>
-    <option value="5">5m</option>
-    <option value="15" selected>15m</option>
-    <option value="60">1h</option>
-    <option value="240">4h</option>
-    <option value="D">1D</option>
-   </select>
+<main class="main">
+ <div class="topbar">
+  <div class="crumb">NEXORA / TRADING TERMINAL</div>
+  <div class="live" id="connection">CONNECTING TO MARKET</div>
+ </div>
+
+ <section id="overview">
+  <div class="eyebrow">INSTITUTIONAL MARKET OVERVIEW</div>
+  <h1>Trade with <span class="gold">precision.</span></h1>
+  <p class="subtitle">Your market intelligence, all in one place.</p>
+
+  <div class="stats">
+   <div class="box"><small>TRACKED FUTURES PAIRS</small>
+    <strong id="pairCount">Loading</strong></div>
+   <div class="box"><small>SELECTED MARKET</small>
+    <strong id="selected">BTCUSDT</strong></div>
+   <div class="box"><small>LIVE MARK PRICE</small>
+    <strong id="price">Loading</strong></div>
+   <div class="box"><small>24H PRICE CHANGE</small>
+    <strong id="change">Loading</strong></div>
   </div>
- </div>
- <div class="chart"><iframe id="tv"></iframe></div>
- <p class="note">Chart powered by TradingView.</p>
-</section>
+ </section>
 
-<section class="panel">
- <div class="head">
-  <h2>AI SIGNAL FEED · RULE-BASED ENGINE</h2>
-  <button id="refresh">Refresh Analysis</button>
- </div>
- <div class="cards" id="signals">
-  <div class="signal">Loading analysis...</div>
- </div>
- <p class="note">
- Experimental RSI, MACD and EMA strategy. Signals are not guaranteed
- or personalized financial advice. Test before trading.
- </p>
-</section>
+ <section class="panel" id="chart-section">
+  <div class="panel-head">
+   <div>
+    <div class="eyebrow">MARKET ANALYTICS</div>
+    <h2>ADVANCED CHART · <span id="chartTitle">BTCUSDT</span></h2>
+   </div>
+   <div class="controls">
+    <select id="pair"><option>BTCUSDT</option></select>
+    <select id="tf">
+     <option value="1">1m</option>
+     <option value="5">5m</option>
+     <option value="15" selected>15m</option>
+     <option value="60">1h</option>
+     <option value="240">4h</option>
+     <option value="D">1D</option>
+    </select>
+   </div>
+  </div>
+  <div class="chart"><iframe id="tv"></iframe></div>
+  <p class="note">Chart powered by TradingView. Select a market or timeframe to update.</p>
+ </section>
 
-<section class="panel">
- <div class="head">
-  <h2>MARKET WATCH</h2>
-  <input id="search" placeholder="Search pair...">
- </div>
- <div class="tablewrap">
-  <table>
-   <thead><tr><th>Pair</th><th>Mark Price</th><th>24h Change</th><th>Volume</th></tr></thead>
-   <tbody id="rows"><tr><td colspan="4">Loading markets...</td></tr></tbody>
-  </table>
- </div>
-</section>
+ <section class="panel" id="signals-section">
+  <div class="panel-head">
+   <div>
+    <div class="eyebrow">TECHNICAL RESEARCH ENGINE</div>
+    <h2>MARKET SIGNALS</h2>
+   </div>
+   <button id="refresh">↻ Refresh Analysis</button>
+  </div>
+  <div class="cards" id="signals">
+   <div class="signal">Loading analysis...</div>
+  </div>
+  <p class="note">Experimental RSI, MACD and EMA strategy. Signals are not guaranteed or personalized financial advice. Always test before trading.</p>
+ </section>
 
-<p class="note" style="text-align:center">NEXORA SIGNALS · Futures Research Workspace</p>
+ <section class="panel" id="markets-section">
+  <div class="panel-head">
+   <div>
+    <div class="eyebrow">LIVE BINANCE DATA</div>
+    <h2>MARKET WATCH</h2>
+   </div>
+   <input class="search" id="search" placeholder="⌕ Search market...">
+  </div>
+  <div class="tablewrap">
+   <table>
+    <thead><tr><th>TRADING PAIR</th><th>MARK PRICE</th>
+    <th>24H CHANGE</th><th>24H VOLUME</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="4">Loading markets...</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+
+ <div class="footer">NEXORA SIGNALS · INDEPENDENT FUTURES RESEARCH TERMINAL</div>
+</main>
 </div>
 
 <script>
@@ -144,8 +216,7 @@ function money(n){
  return "$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
 }
 function chart(){
- el("tv").src=
- "https://s.tradingview.com/widgetembed/?symbol=BINANCE%3A"+
+ el("tv").src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3A"+
  symbol+"&interval="+interval+
  "&theme=dark&style=1&toolbarbg=0B1210&hidesidetoolbar=0"+
  "&symboledit=1&withdateranges=1&hideideas=1"+
@@ -153,8 +224,7 @@ function chart(){
  "%1FMAExp%40tv-basicstudies&locale=en";
 }
 function choose(s){
- symbol=s;
- el("pair").value=s;
+ symbol=s;el("pair").value=s;
  el("selected").textContent=s;
  el("chartTitle").textContent=s;
  chart();updateStats();analyse();
@@ -192,7 +262,7 @@ async function loadMarkets(){
   markets=tickers.filter(x=>active.has(x.symbol))
    .map(x=>({...x,markPrice:mp.get(x.symbol)||x.lastPrice}))
    .sort((a,b)=>Number(b.quoteVolume)-Number(a.quoteVolume));
-  el("pairCount").textContent=markets.length+"+";
+  el("pairCount").textContent=markets.length;
   el("pair").innerHTML=markets.map(x=>
    `<option value="${x.symbol}">${x.symbol}</option>`).join("");
   if(!markets.some(x=>x.symbol===symbol))symbol="BTCUSDT";
@@ -200,10 +270,10 @@ async function loadMarkets(){
   el("selected").textContent=symbol;
   el("chartTitle").textContent=symbol;
   chart();updateStats();renderMarkets();
-  el("connection").textContent="● BINANCE FUTURES CONNECTED";
+  el("connection").textContent="BINANCE FUTURES CONNECTED";
   await analyse();
  }catch(e){
-  el("connection").textContent="● CONNECTION ISSUE";
+  el("connection").textContent="CONNECTION ISSUE";
   console.error(e);
  }
 }
@@ -247,21 +317,22 @@ async function analyseOne(s){
  e20[i]<e50[i]&&mac[i]<sig[i]&&rv<=50&&rv>=30?"SHORT":"WAIT";
  let stop=side==="LONG"?p-1.5*av:side==="SHORT"?p+1.5*av:null;
  let target=side==="LONG"?p+3*av:side==="SHORT"?p-3*av:null;
- return {s,p,rv,e20:e20[i],e50:e50[i],mac:mac[i],sig:sig[i],side,stop,target};
+ return {s,p,rv,e20:e20[i],e50:e50[i],mac:mac[i],
+ sig:sig[i],side,stop,target};
 }
 function card(x){
  let cls=x.side==="SHORT"?"short":x.side==="WAIT"?"wait":"";
  return `<article class="signal">
  <h3>${x.s} <span class="tag ${cls}">${x.side}</span></h3>
  <div class="metrics">
- <div class="metric"><small>Reference Entry</small><b>${money(x.p)}</b></div>
+ <div class="metric"><small>REFERENCE ENTRY</small><b>${money(x.p)}</b></div>
  <div class="metric"><small>RSI 14</small><b>${x.rv.toFixed(1)}</b></div>
  <div class="metric"><small>EMA 20</small><b>${money(x.e20)}</b></div>
  <div class="metric"><small>EMA 50</small><b>${money(x.e50)}</b></div>
  <div class="metric"><small>MACD</small><b>${x.mac.toFixed(5)}</b></div>
- <div class="metric"><small>Signal Line</small><b>${x.sig.toFixed(5)}</b></div>
- <div class="metric"><small>Stop Loss*</small><b>${x.stop?money(x.stop):"—"}</b></div>
- <div class="metric"><small>Take Profit*</small><b>${x.target?money(x.target):"—"}</b></div>
+ <div class="metric"><small>SIGNAL LINE</small><b>${x.sig.toFixed(5)}</b></div>
+ <div class="metric"><small>STOP LOSS</small><b>${x.stop?money(x.stop):"—"}</b></div>
+ <div class="metric"><small>TAKE PROFIT</small><b>${x.target?money(x.target):"—"}</b></div>
  </div></article>`;
 }
 async function analyse(){
@@ -269,22 +340,24 @@ async function analyse(){
  el("signals").innerHTML='<div class="signal">Analysing candles...</div>';
  let list=[symbol,...markets.filter(x=>x.symbol!==symbol).slice(0,2).map(x=>x.symbol)];
  let results=await Promise.all(list.map(async s=>{
-  try{return await analyseOne(s)}catch(e){return {s,side:"WAIT",error:true}}
+  try{return await analyseOne(s)}
+  catch(e){return {s,side:"WAIT",error:true}}
  }));
  el("signals").innerHTML=results.map(x=>x.error?
  `<article class="signal"><h3>${x.s} <span class="tag wait">WAIT</span></h3>
- <p class="muted">Data unavailable. Try refresh.</p></article>`:card(x)).join("");
+ <p class="note">Data unavailable. Try refresh.</p></article>`:card(x)).join("");
  lastAnalysis=Date.now();
 }
 el("pair").addEventListener("change",e=>choose(e.target.value));
-el("tf").addEventListener("change",e=>{interval=e.target.value;chart();analyse()});
+el("tf").addEventListener("change",e=>{
+ interval=e.target.value;chart();analyse();
+});
 el("search").addEventListener("input",renderMarkets);
 el("rows").addEventListener("click",e=>{
  const tr=e.target.closest("tr[data-symbol]");
  if(tr)choose(tr.dataset.symbol);
 });
 el("refresh").addEventListener("click",loadMarkets);
-
 loadMarkets();
 setInterval(loadMarkets,30000);
 setInterval(()=>{if(Date.now()-lastAnalysis>55000)analyse()},60000);

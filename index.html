@@ -3,494 +3,368 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="XUP5r62kPd51-faocNxTUpNlzddgF4o1dXCX2RW29-I">
 <title>NEXORA SIGNALS | Futures Intelligence</title>
-
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <style>
-:root{--bg:#060b12;--panel:#0d1723;--panel2:#122131;--line:#213447;--green:#00e6a0;--cyan:#00c8ff;--red:#ff4d70;--yellow:#ffca62;--text:#eaf4ff;--muted:#8295a9}
+:root{--bg:#050b13;--panel:#0b1724;--panel2:#102234;--line:#20384b;--green:#00edaa;--cyan:#00cfff;--red:#ff5277;--yellow:#ffd166;--text:#eaf6ff;--muted:#849bad}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#09121d;border-right:1px solid var(--line);padding:22px 15px;z-index:20;display:flex;flex-direction:column;overflow-y:auto}
-.brand{font-size:23px;font-weight:900;letter-spacing:2px;margin:5px 10px}
-.brand span{color:var(--green)}
-.brand-sub{font-size:10px;letter-spacing:3px;color:var(--muted);margin:0 10px 30px}
-.nav-label{font-size:10px;color:#62768b;letter-spacing:2px;margin:18px 10px 9px}
-.nav-btn{width:100%;border:0;background:none;color:#9aadc0;text-align:left;padding:13px;border-radius:8px;margin:2px 0;font-size:13px}
-.nav-btn:hover,.nav-btn.active{background:#102b2b;color:var(--green)}
-.nav-btn.active{border-left:3px solid var(--green)}
-.sidebar-bottom{margin-top:auto;padding:15px 8px;color:var(--muted);font-size:11px}
-.main{margin-left:245px;min-height:100vh}
-.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#09121d;position:sticky;top:0;z-index:10}
-.top-title{font-size:14px;font-weight:bold}
-.status{font-size:11px;color:var(--green);margin-top:5px}
-.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px}
-.top-right{display:flex;gap:12px;align-items:center}
-.user-email{font-size:11px;color:var(--muted)}
-.menu-toggle{display:none;background:none;color:white;border:0;font-size:23px}
-.content{padding:25px;max-width:1600px;margin:auto}
-.page{display:none}.page.active{display:block}
-.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-h1{font-size:23px;margin:0 0 6px}
-.sub{font-size:12px;color:var(--muted);line-height:1.6}
-.grid{display:grid;gap:15px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}
-.two-col{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}
-.card{background:linear-gradient(145deg,#101d2b,#0b1420);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}
-.card-title{font-size:11px;color:var(--muted);letter-spacing:1px}
-.stat-value{font-size:23px;font-weight:800;margin-top:12px}
-.stat-note{font-size:10px;color:var(--muted);margin-top:6px}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#102b3b 0%,#050b13 55%);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#07111df2;border-right:1px solid var(--line);padding:23px 15px;position:fixed;inset:0 auto 0 0;z-index:20;display:flex;flex-direction:column;overflow-y:auto;backdrop-filter:blur(18px)}
+.brand{font-size:25px;font-weight:950;letter-spacing:2px;margin:5px 10px}.brand span{color:var(--green);text-shadow:0 0 15px var(--green)}
+.brand-sub{font-size:9px;letter-spacing:3px;color:var(--muted);margin:0 10px 30px}
+.nav-label{font-size:10px;color:#617b90;letter-spacing:2px;margin:18px 10px 9px}
+.nav-btn{border:1px solid transparent;background:transparent;color:#a4b7c9;text-align:left;padding:13px;border-radius:10px;width:100%;margin:3px 0;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}
+.nav-btn:hover,.nav-btn.active{background:linear-gradient(90deg,#073d35,#102735);color:var(--green);border-color:#146b5c;box-shadow:0 0 15px #00e6a015}
+.sidebar-bottom{margin-top:auto;padding:12px 8px;color:var(--muted);font-size:11px}
+.main{margin-left:250px;width:calc(100% - 250px);min-width:0}
+.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#081522e8;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.top-title{font-weight:800;font-size:14px}.status{font-size:10px;color:var(--green);display:flex;gap:7px;align-items:center;margin-top:5px}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}
+.top-right{display:flex;align-items:center;gap:12px}.user-email{font-size:11px;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:23px}
+.content{padding:25px;max-width:1700px;margin:auto}.page{display:none}.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+h1{font-size:24px;margin:0 0 6px}.sub{color:var(--muted);font-size:12px;line-height:1.6}
+.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card{background:linear-gradient(145deg,#102235e8,#091521f5);border:1px solid #244055;border-radius:15px;padding:18px;box-shadow:0 8px 35px #0004,inset 0 1px #ffffff08;min-width:0}
+.card:hover{border-color:#236c71}
+.card-title{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.stat-value{font-size:24px;font-weight:900;margin-top:12px;overflow-wrap:anywhere}
 .green{color:var(--green)}.red{color:var(--red)}.cyan{color:var(--cyan)}.yellow{color:var(--yellow)}
-.section-title{font-size:14px;font-weight:bold;margin:0 0 15px}
-select,input{background:#091522;color:var(--text);border:1px solid var(--line);padding:10px 12px;border-radius:8px;outline:none;min-width:0}
-select:focus,input:focus{border-color:var(--cyan)}
-.chart-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-#chart{width:100%;height:350px}
-.small-btn,.primary-btn,.outline-btn{border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--text);background:#142333;font-size:11px;font-weight:bold}
-.primary-btn{background:#063d34;color:var(--green);border-color:#08765d}
-.small-btn:hover,.outline-btn:hover{border-color:var(--cyan)}
-.signal-direction{text-align:center;padding:16px;border-radius:9px;background:#0b3029;color:var(--green);font-size:22px;font-weight:900;border:1px solid #08765d}
-.signal-direction.short{background:#351521;color:var(--red);border-color:#84334b}
-.signal-direction.wait{background:#302717;color:var(--yellow);border-color:#75602d}
-.signal-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
-.signal-row span{color:var(--muted)}
-.progress{height:7px;background:#1b2b3a;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;width:0;background:var(--green)}
+.stat-note{font-size:10px;color:var(--muted);margin-top:6px}
+.two-col{grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr)}
+.section-title{font-size:14px;font-weight:800;margin:0 0 15px}
+.chart-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+select,input{background:#071522;color:var(--text);border:1px solid #284459;padding:10px 12px;border-radius:9px;outline:none;min-width:0}
+select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 12px #00cfff20}
+.chart-symbol{width:180px;text-transform:uppercase}
+.small-btn,.primary-btn,.outline-btn{border:1px solid #28485a;border-radius:9px;padding:10px 13px;color:var(--text);background:#142b3d;font-size:11px;font-weight:800}
+.small-btn.active,.primary-btn{background:linear-gradient(110deg,#064e3f,#075b61);color:var(--green);border-color:#078a70}
+.outline-btn:hover,.small-btn:hover{border-color:var(--cyan)}
+button:disabled{opacity:.5;cursor:not-allowed}
+#chart{height:350px;width:100%}
+.chart-message{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px}
+.signal-box{display:flex;flex-direction:column;gap:13px}
+.signal-direction{padding:17px;border-radius:10px;background:#0b3029;border:1px solid #08765d;text-align:center;font-size:23px;font-weight:900;color:var(--green)}
+.signal-direction.short{background:#351521;border-color:#84334b;color:var(--red)}
+.signal-direction.wait{background:#302717;border-color:#75602d;color:var(--yellow)}
+.signal-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-bottom:1px solid var(--line);padding:9px 0}
+.signal-row span:first-child{color:var(--muted)}
+.progress{height:7px;background:#1b2b3a;border-radius:20px;overflow:hidden;margin-top:9px}.progress>div{height:100%;background:var(--green);width:0;transition:width .3s}
 .table-wrap{overflow:auto}
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
-th{text-align:left;color:var(--muted);font-size:10px;padding:12px;border-bottom:1px solid var(--line)}
-td{padding:12px;border-bottom:1px solid #1a2937}
-tbody tr:hover{background:#142333}
-.coin{font-weight:bold}
-.pill{padding:5px 8px;border-radius:5px;font-size:10px;font-weight:bold}
-.pill-up{color:var(--green);background:#06392d}
-.pill-down{color:var(--red);background:#401827}
-.pill-neutral{color:var(--yellow);background:#3c3017}
+th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:1px;padding:12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid #1a2937}
+tbody tr:hover{background:#142b3d}.coin{font-weight:850}
+.pill{padding:5px 8px;border-radius:5px;font-size:10px;font-weight:800}
+.pill-up{color:var(--green);background:#06392d}.pill-down{color:var(--red);background:#401827}.pill-neutral{color:var(--yellow);background:#3c3017}
 .searchbar{width:100%;max-width:280px}
-.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.premium-hero{background:radial-gradient(circle at 80% 20%,#07534d,#10243a 45%,#0a1420);border:1px solid #08765d;border-radius:16px;padding:28px;margin-bottom:18px}
-.premium-hero h2{font-size:29px;margin:12px 0}
-.price{font-size:38px;font-weight:900;color:var(--green);margin:15px 0}
-.price small{font-size:13px;color:var(--muted)}
-.feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
-.feature{font-size:12px}.feature:before{content:"✓ ";color:var(--green)}
-.payment-id{font-size:19px;color:var(--cyan);font-weight:bold;margin:12px 0}
-.auth-wrap{max-width:470px;margin:35px auto}
-.auth-form{display:grid;gap:12px}
-.auth-tabs{display:flex;gap:10px;margin-bottom:18px}
-.auth-tabs button{flex:1}
-.notice{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
-.alert{padding:11px;border-radius:8px;font-size:12px;background:#172536;color:var(--cyan);margin:10px 0}
-.alert.error{background:#391a25;color:#ff9bad}
-.alert.success{background:#0a3028;color:var(--green)}
-.footer{text-align:center;color:#62768b;font-size:10px;padding:25px;line-height:1.8}
+.split{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.premium-hero{background:radial-gradient(circle at 80% 20%,#07534d,#10243a 45%,#0a1420);border:1px solid #08765d;border-radius:16px;padding:30px;margin-bottom:18px}
+.premium-hero h2{font-size:30px;margin:12px 0}.price{font-size:40px;font-weight:950;color:var(--green);margin:15px 0}.price small{font-size:13px;color:var(--muted)}
+.feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.feature{font-size:12px;color:#c5d5e5}.feature:before{content:"✓";color:var(--green);margin-right:9px}
+.payment-id{font-size:19px;color:var(--cyan);font-weight:800;letter-spacing:1px;margin:9px 0}
+.auth-wrap{max-width:470px;margin:40px auto}.auth-tabs{display:flex;gap:10px;margin-bottom:20px}.auth-tabs button{flex:1}.auth-form{display:grid;gap:12px}
+.notice{font-size:11px;color:var(--muted);line-height:1.7}.alert{padding:11px;border-radius:8px;font-size:12px;background:#172536;color:var(--cyan);margin:10px 0}.alert.error{background:#391a25;color:#ff9bad}.alert.success{background:#0a3028;color:var(--green)}
+.footer{font-size:10px;color:#62768b;text-align:center;padding:25px}.mobile-overlay{display:none}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
-@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-toggle{display:block}.topbar{padding:0 13px}.content{padding:15px}.user-email{display:none}#chart{height:280px}.feature-list{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:15}.main{margin-left:0;width:100%}.menu-toggle{display:block}.topbar{padding:0 14px}.content{padding:16px}.user-email{display:none}#chart{height:280px}.feature-list{grid-template-columns:1fr}.premium-hero{padding:20px}}
 </style>
 </head>
-
 <body>
+<div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand">NEXORA<span>.</span></div>
- <div class="brand-sub">FUTURES INTELLIGENCE</div>
- <div class="nav-label">MAIN MENU</div>
- <button class="nav-btn active" data-page="overview">◈ Dashboard</button>
- <button class="nav-btn" data-page="markets">▤ Markets Scanner</button>
- <button class="nav-btn" data-page="signals">⌁ Signal Intelligence</button>
- <button class="nav-btn" data-page="volatile">↗ Volatile Coins</button>
- <div class="nav-label">ACCOUNT</div>
- <button class="nav-btn" data-page="premium">✦ Premium Membership</button>
- <button class="nav-btn" data-page="account">◎ My Account</button>
- <div class="sidebar-bottom">● SYSTEM OPERATIONAL<br><br>NEXORA SIGNALS v3.0<br>Binance Futures Data</div>
+<div class="brand">NEXORA<span>.</span></div>
+<div class="brand-sub">FUTURES INTELLIGENCE</div>
+<div class="nav-label">MAIN MENU</div>
+<button class="nav-btn active" data-page="overview">◈ Dashboard</button>
+<button class="nav-btn" data-page="markets">▤ Markets Scanner</button>
+<button class="nav-btn" data-page="signals">⌁ Signal Intelligence</button>
+<button class="nav-btn" data-page="volatile">↗ Volatile Coins</button>
+<div class="nav-label">ACCOUNT</div>
+<button class="nav-btn" data-page="premium">✦ Premium Membership</button>
+<button class="nav-btn" data-page="account">◎ My Account</button>
+<div class="sidebar-bottom"><div>● SYSTEM OPERATIONAL</div><p>NEXORA SIGNALS v3.0</p><p>Binance Futures Market Data</p></div>
 </aside>
-
 <main class="main">
 <header class="topbar">
- <div style="display:flex;align-items:center;gap:12px">
-  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-  <div><div class="top-title" id="topTitle">Market Overview</div><div class="status"><span class="dot"></span>LIVE MARKET DATA</div></div>
- </div>
- <div class="top-right"><span class="user-email" id="topEmail">Guest Account</span><button class="small-btn" onclick="showPage('account')">ACCOUNT</button></div>
+<div style="display:flex;align-items:center;gap:12px">
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+<div><div class="top-title" id="topTitle">Market Overview</div><div class="status"><span class="dot"></span> LIVE MARKET DATA</div></div>
+</div>
+<div class="top-right"><span class="user-email" id="topEmail">Guest Account</span><button class="small-btn" onclick="showPage('account')">ACCOUNT</button></div>
 </header>
-
 <div class="content">
 
 <section class="page active" id="overview">
- <div class="page-heading"><div><h1>Market Overview</h1><div class="sub">Live Binance USDT perpetual market intelligence.</div></div><div class="status"><span class="dot"></span>CONNECTED</div></div>
- <div class="grid stats">
-  <div class="card"><div class="card-title">BTC / USDT</div><div class="stat-value" id="btcPrice">Loading...</div><div class="stat-note" id="btcChange">--</div></div>
-  <div class="card"><div class="card-title">ETH / USDT</div><div class="stat-value" id="ethPrice">Loading...</div><div class="stat-note" id="ethChange">--</div></div>
-  <div class="card"><div class="card-title">24H MARKET VOLUME</div><div class="stat-value cyan" id="marketVolume">--</div><div class="stat-note">USDT perpetual markets</div></div>
-  <div class="card"><div class="card-title">TRACKED PAIRS</div><div class="stat-value green" id="pairCount">--</div><div class="stat-note">Active USDT contracts</div></div>
- </div>
- <div class="grid two-col">
-  <div class="card">
-   <div class="section-title">Live Futures Chart</div>
-   <div class="chart-toolbar">
-    <input id="chartSearch" list="pairOptions" placeholder="Search pair e.g. SOLUSDT" style="flex:1;min-width:150px">
-    <datalist id="pairOptions"></datalist>
-    <select id="chartInterval"><option value="5m">5m</option><option value="15m" selected>15m</option><option value="1h">1h</option><option value="4h">4h</option><option value="1d">1d</option></select>
-    <button class="small-btn" onclick="loadChart()">LOAD CHART</button>
-   </div>
-   <div class="sub" id="chartStatus">Select any available USDT perpetual pair.</div>
-   <div id="chart"></div>
-  </div>
-  <div class="card">
-   <div class="section-title">Signal Intelligence</div>
-   <div class="sub" id="signalPair">BTCUSDT · 15 MIN</div>
-   <div class="signal-direction wait" id="signalDirection">ANALYZING</div>
-   <div class="signal-row"><span>Technical Score</span><b id="signalScore">-- / 100</b></div>
-   <div class="progress"><div id="scoreBar"></div></div>
-   <div class="signal-row"><span>Entry Price</span><b id="signalEntry">--</b></div>
-   <div class="signal-row"><span>Stop Loss</span><b id="signalSL">--</b></div>
-   <div class="signal-row"><span>Take Profit</span><b id="signalTP">--</b></div>
-   <div class="signal-row"><span>RSI (14)</span><b id="signalRSI">--</b></div>
-   <div class="signal-row"><span>Trend</span><b id="signalTrend">--</b></div>
-  </div>
- </div>
- <div class="card" style="margin-top:16px"><div class="section-title">Top Market Movers</div><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>PRICE</th><th>24H CHANGE</th><th>VOLUME</th><th>CHART</th></tr></thead><tbody id="moversTable"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></div>
+<div class="page-heading"><div><h1>Market Overview</h1><div class="sub">Real-time Binance USDT perpetual market intelligence.</div></div><div class="status"><span class="dot"></span> MARKET MONITOR</div></div>
+<div class="grid stats">
+<div class="card"><div class="card-title">BTC / USDT</div><div class="stat-value" id="btcPrice">Loading...</div><div class="stat-note" id="btcChange">24H price change</div></div>
+<div class="card"><div class="card-title">ETH / USDT</div><div class="stat-value" id="ethPrice">Loading...</div><div class="stat-note" id="ethChange">24H price change</div></div>
+<div class="card"><div class="card-title">24H Market Volume</div><div class="stat-value cyan" id="marketVolume">--</div><div class="stat-note">USDT perpetual markets</div></div>
+<div class="card"><div class="card-title">Tracked Pairs</div><div class="stat-value green" id="pairCount">--</div><div class="stat-note">Active USDT contracts</div></div>
+</div>
+<div class="grid two-col">
+<div class="card">
+<div class="section-title">Advanced Market Chart</div>
+<div class="chart-toolbar">
+<input id="chartPair" class="chart-symbol" list="pairOptions" value="BTCUSDT" placeholder="Search pair e.g. SOLUSDT" autocomplete="off">
+<datalist id="pairOptions"><option value="BTCUSDT"><option value="ETHUSDT"></datalist>
+<select id="chartInterval"><option value="5m">5 Minutes</option><option value="15m" selected>15 Minutes</option><option value="1h">1 Hour</option><option value="4h">4 Hours</option><option value="1d">1 Day</option></select>
+<button class="small-btn" onclick="loadChart()">LOAD CHART</button>
+</div>
+<div id="chart"></div><div class="chart-message" id="chartStatus">Select a pair and load chart.</div>
+</div>
+<div class="card">
+<div class="section-title">Signal Intelligence</div>
+<div class="signal-box">
+<div class="sub" id="signalPair">BTCUSDT · 15 MIN</div>
+<div class="signal-direction wait" id="signalDirection">ANALYZING</div>
+<div class="signal-row"><span>Technical Score</span><b id="signalScore">-- / 100</b></div><div class="progress"><div id="scoreBar"></div></div>
+<div class="signal-row"><span>Entry Price</span><b id="signalEntry">--</b></div>
+<div class="signal-row"><span>Stop Loss</span><b id="signalSL">--</b></div>
+<div class="signal-row"><span>Take Profit</span><b id="signalTP">--</b></div>
+<div class="signal-row"><span>RSI (14)</span><b id="signalRSI">--</b></div>
+<div class="signal-row"><span>Trend</span><b id="signalTrend">--</b></div>
+</div></div>
+</div>
+<div class="card" style="margin-top:16px"><div class="section-title">Top Market Movers</div><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>LAST PRICE</th><th>24H CHANGE</th><th>24H VOLUME</th><th>MARKET</th></tr></thead><tbody id="moversTable"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></div>
 </section>
 
 <section class="page" id="markets">
- <div class="page-heading"><div><h1>Markets Scanner</h1><div class="sub">Search all available Binance USDT perpetual contracts.</div></div><input class="searchbar" id="coinSearch" placeholder="Search BTC, SOL, XRP..."></div>
- <div class="card"><div class="split"><div class="section-title">USDT Perpetual Markets</div><button class="small-btn" onclick="loadMarkets()">REFRESH</button></div><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>PRICE</th><th>24H CHANGE</th><th>HIGH</th><th>LOW</th><th>VOLUME</th><th>CHART</th></tr></thead><tbody id="marketTable"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></div>
+<div class="page-heading"><div><h1>Markets Scanner</h1><div class="sub">Search and explore Binance USDT perpetual pairs.</div></div><input class="searchbar" id="coinSearch" placeholder="Search coin e.g. BTC, SOL..."></div>
+<div class="card"><div class="split" style="justify-content:space-between;margin-bottom:15px"><div class="section-title" style="margin:0">USDT Perpetual Contracts</div><button class="small-btn" onclick="loadMarkets()">REFRESH</button></div><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>LAST PRICE</th><th>24H CHANGE</th><th>24H HIGH</th><th>24H LOW</th><th>VOLUME (USDT)</th><th>CHART</th></tr></thead><tbody id="marketTable"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></div>
 </section>
 
 <section class="page" id="signals">
- <div class="page-heading"><div><h1>Signal Intelligence</h1><div class="sub">Rule-based technical analysis. Signals do not guarantee profit.</div></div><button class="small-btn" onclick="loadSignals()">SCAN AGAIN</button></div>
- <div class="grid stats">
-  <div class="card"><div class="card-title">ANALYZED</div><div class="stat-value cyan" id="analyzedCount">--</div></div>
-  <div class="card"><div class="card-title">LONG</div><div class="stat-value green" id="longCount">--</div></div>
-  <div class="card"><div class="card-title">SHORT</div><div class="stat-value red" id="shortCount">--</div></div>
-  <div class="card"><div class="card-title">WAIT</div><div class="stat-value yellow" id="waitCount">--</div></div>
- </div>
- <div class="card"><div class="section-title">Technical Scanner</div><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>DIRECTION</th><th>PRICE</th><th>RSI</th><th>TREND</th><th>SCORE</th><th>CHART</th></tr></thead><tbody id="signalsTable"><tr><td colspan="7">Scanning...</td></tr></tbody></table></div></div>
+<div class="page-heading"><div><h1>Signal Intelligence</h1><div class="sub">Rule-based technical analysis. Signals are not guaranteed outcomes.</div></div><button class="small-btn" onclick="loadSignals()">SCAN AGAIN</button></div>
+<div class="grid stats">
+<div class="card"><div class="card-title">Pairs Analyzed</div><div class="stat-value cyan" id="analyzedCount">--</div></div>
+<div class="card"><div class="card-title">Long Setups</div><div class="stat-value green" id="longCount">--</div></div>
+<div class="card"><div class="card-title">Short Setups</div><div class="stat-value red" id="shortCount">--</div></div>
+<div class="card"><div class="card-title">Wait Conditions</div><div class="stat-value yellow" id="waitCount">--</div></div>
+</div>
+<div class="card"><div class="section-title">Technical Signal Scanner</div><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>DIRECTION</th><th>PRICE</th><th>RSI</th><th>EMA TREND</th><th>SCORE</th><th>CHART</th></tr></thead><tbody id="signalsTable"><tr><td colspan="7">Analyzing...</td></tr></tbody></table></div></div>
 </section>
 
 <section class="page" id="volatile">
- <div class="page-heading"><div><h1>Volatile Coins</h1><div class="sub">Pairs with the largest 24-hour percentage moves.</div></div><button class="small-btn" onclick="loadMarkets()">REFRESH</button></div>
- <div class="grid stats">
-  <div class="card"><div class="card-title">TOP GAINER</div><div class="stat-value green" id="topGainer">--</div></div>
-  <div class="card"><div class="card-title">TOP LOSER</div><div class="stat-value red" id="topLoser">--</div></div>
-  <div class="card"><div class="card-title">VOLATILE PAIRS</div><div class="stat-value cyan" id="volatileCount">--</div></div>
-  <div class="card"><div class="card-title">FILTER</div><div class="stat-value yellow">±5%</div></div>
- </div>
- <div class="card"><div class="section-title">High Volatility Scanner</div><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>PRICE</th><th>CHANGE</th><th>HIGH</th><th>LOW</th><th>VOLUME</th><th>CHART</th></tr></thead><tbody id="volatileTable"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></div>
+<div class="page-heading"><div><h1>Volatile Coins</h1><div class="sub">Pairs with the largest 24-hour percentage moves.</div></div><button class="small-btn" onclick="loadMarkets()">REFRESH</button></div>
+<div class="grid stats">
+<div class="card"><div class="card-title">Highest Gainer</div><div class="stat-value green" id="topGainer">--</div></div>
+<div class="card"><div class="card-title">Highest Loser</div><div class="stat-value red" id="topLoser">--</div></div>
+<div class="card"><div class="card-title">Volatile Pairs</div><div class="stat-value cyan" id="volatileCount">--</div></div>
+<div class="card"><div class="card-title">Filter Threshold</div><div class="stat-value yellow">±5%</div></div>
+</div>
+<div class="card"><div class="section-title">High Volatility Scanner</div><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>LAST PRICE</th><th>24H CHANGE</th><th>24H HIGH</th><th>24H LOW</th><th>VOLUME</th></tr></thead><tbody id="volatileTable"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></div>
 </section>
 
 <section class="page" id="premium">
- <div class="page-heading"><div><h1>Premium Membership</h1><div class="sub">Upgrade your NEXORA account.</div></div></div>
- <div class="premium-hero">
-  <div class="status">● NEXORA PREMIUM</div><h2>Trade with more intelligence.</h2>
-  <div class="sub">Monthly membership subscription</div><div class="price">$20 <small>/ month</small></div>
-  <div class="feature-list"><div class="feature">Premium membership status</div><div class="feature">Premium account support</div><div class="feature">Member updates when enabled</div><div class="feature">Direct WhatsApp assistance</div></div>
-  <button class="primary-btn" onclick="requestPremium()">REQUEST PREMIUM ACTIVATION</button>
-  <div class="notice" id="premiumStatus">Login first to request membership.</div>
- </div>
- <div class="grid two-col">
-  <div class="card"><div class="section-title">Binance Pay</div><div class="sub">Monthly membership fee</div><div class="payment-id">823926351</div><button class="outline-btn" onclick="copyPayment()">COPY PAYMENT ID</button><p class="notice">Send $20 using Binance Pay. Keep your payment confirmation screenshot for manual verification.</p></div>
-  <div class="card"><div class="section-title">WhatsApp Support</div><div class="payment-id">+92 348 2035887</div><a href="https://wa.me/923482035887?text=Hello%20NEXORA%20SIGNALS%2C%20I%20want%20to%20activate%20Premium." target="_blank" rel="noopener"><button class="primary-btn">CONTACT WHATSAPP</button></a><p class="notice">Membership is activated manually after payment verification. Never share your password or OTP.</p></div>
- </div>
+<div class="page-heading"><div><h1>Premium Membership</h1><div class="sub">Upgrade your NEXORA account.</div></div></div>
+<div class="premium-hero"><div class="status"><span class="dot"></span> NEXORA PREMIUM</div><h2>Trade with more intelligence.</h2><div class="sub">Premium membership subscription</div><div class="price">$20 <small>/ month</small></div>
+<div class="feature-list"><div class="feature">Premium membership status</div><div class="feature">Premium account support</div><div class="feature">Member-only updates when enabled</div><div class="feature">Direct WhatsApp assistance</div></div>
+<button class="primary-btn" onclick="requestPremium()">REQUEST PREMIUM ACTIVATION</button><div class="notice" id="premiumStatus" style="margin-top:12px">Login first to submit your membership request.</div></div>
+<div class="grid two-col">
+<div class="card"><div class="section-title">Binance Pay Payment</div><div class="sub">Monthly membership fee</div><div class="payment-id">823926351</div><button class="outline-btn" onclick="copyPayment()">COPY BINANCE PAY ID</button><p class="notice">Send $20 using Binance Pay. Keep your payment confirmation screenshot and send it through WhatsApp for manual verification.</p></div>
+<div class="card"><div class="section-title">WhatsApp Support</div><div class="payment-id">+92 348 2035887</div><a href="https://wa.me/923482035887?text=Hello%20NEXORA%20SIGNALS%2C%20I%20want%20to%20activate%20Premium%20Membership." target="_blank" rel="noopener"><button class="primary-btn">CONTACT ON WHATSAPP</button></a><p class="notice">Membership is activated manually after payment verification. Never share your Binance password or OTP.</p></div>
+</div>
 </section>
 
 <section class="page" id="account">
- <div class="page-heading"><div><h1>My Account</h1><div class="sub">Create or access your NEXORA account.</div></div></div>
- <div class="auth-wrap"><div class="card">
-  <div class="section-title">Account Access</div>
-  <div class="auth-tabs"><button class="small-btn active" id="loginTab" onclick="setAuthMode('login')">LOGIN</button><button class="small-btn" id="signupTab" onclick="setAuthMode('signup')">SIGN UP</button></div>
-  <form class="auth-form" onsubmit="handleAuth(event)"><input id="authEmail" type="email" placeholder="Email address" required><input id="authPassword" type="password" minlength="6" placeholder="Password (minimum 6 characters)" required><button class="primary-btn" id="authSubmit" type="submit">LOGIN</button></form>
-  <button class="outline-btn" style="width:100%;margin-top:10px" onclick="resetPassword()">FORGOT PASSWORD?</button>
-  <div id="authMessage"></div>
-  <div class="notice">Email verification is required. Verify your email after signup before logging in.</div>
-  <div id="accountDetails" style="display:none;margin-top:18px"><div class="alert success">ACCOUNT ACTIVE</div><div class="signal-row"><span>Email</span><b id="accountEmail"></b></div><div class="signal-row"><span>Membership</span><b id="accountMembership">FREE</b></div><div class="signal-row"><span>Verification</span><b id="accountVerified">--</b></div><button class="outline-btn" style="margin-top:14px" onclick="logout()">LOG OUT</button></div>
- </div></div>
+<div class="page-heading"><div><h1>My Account</h1><div class="sub">Create an account or access your NEXORA account.</div></div></div>
+<div class="auth-wrap"><div class="card"><div class="section-title">Account Access</div>
+<div class="auth-tabs"><button class="small-btn active" id="loginTab" onclick="setAuthMode('login')">LOGIN</button><button class="small-btn" id="signupTab" onclick="setAuthMode('signup')">SIGN UP</button></div>
+<form class="auth-form" onsubmit="handleAuth(event)"><input id="authEmail" type="email" placeholder="Email address" required><input id="authPassword" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required><button class="primary-btn" id="authSubmit" type="submit">LOGIN</button></form>
+<button class="outline-btn" style="width:100%;margin-top:10px" onclick="resetPassword()">FORGOT PASSWORD?</button><div id="authMessage"></div>
+<div class="notice" style="margin-top:15px">Email verification is required. Verify your email after signing up.</div>
+<div id="accountDetails" style="display:none;margin-top:18px"><div class="alert success">ACCOUNT ACTIVE</div><div class="signal-row"><span>Email</span><b id="accountEmail"></b></div><div class="signal-row"><span>Membership</span><b id="accountMembership">FREE</b></div><div class="signal-row"><span>Status</span><b id="accountVerified">--</b></div><button class="outline-btn" style="margin-top:14px" onclick="logout()">LOG OUT</button></div>
+</div></div>
 </section>
-
-<div class="footer">NEXORA SIGNALS © 2026 · Binance Futures market data.<br>Trading involves risk. Technical signals are informational only and are not financial advice.</div>
-</div>
-</main>
-</div>
+<div class="footer">NEXORA SIGNALS © 2026 · Market data provided by Binance Futures API.<br>Trading involves risk. Technical signals are informational only and are not financial advice.</div>
+</div></main></div>
 
 <script>
-// FIREBASE
 const firebaseConfig={
- apiKey:"AIzaSyBa7mzZqmdT_GX0UAgaBD5LkgJzXD-_IAw",
- authDomain:"nexora-signals-cc38e.firebaseapp.com",
- projectId:"nexora-signals-cc38e",
- storageBucket:"nexora-signals-cc38e.firebasestorage.app",
- messagingSenderId:"235363107578",
- appId:"1:235363107578:web:05f7df2394032720c0bf43",
- measurementId:"G-0FSZ3ML386"
+apiKey:"AIzaSyBa7mzZqmdT_GX0UAgaBD5LkgJzXD-_IAw",
+authDomain:"nexora-signals-cc38e.firebaseapp.com",
+projectId:"nexora-signals-cc38e",
+storageBucket:"nexora-signals-cc38e.firebasestorage.app",
+messagingSenderId:"235363107578",
+appId:"1:235363107578:web:05f7df2394032720c0bf43",
+measurementId:"G-0FSZ3ML386"
 };
 let auth=null,db=null,currentUser=null,userProfile=null;
-try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}catch(e){console.error(e)}
-
-const API="https://fapi.binance.com";
-let allMarkets=[],chart=null,candleSeries=null,signalResults=[];
-let authMode="login",chartRequest=0;
+try{if(firebase.apps.length===0)firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}catch(e){console.error(e)}
+const APIS=["https://fapi.binance.com","https://fapi1.binance.com","https://fapi2.binance.com","https://fapi3.binance.com"];
+let apiHost=0,allMarkets=[],validPairs=new Set(),chart=null,candleSeries=null,authMode="login",signalResults=[],chartRequest=0;
 const titles={overview:"Market Overview",markets:"Markets Scanner",signals:"Signal Intelligence",volatile:"Volatile Coins",premium:"Premium Membership",account:"My Account"};
-
 function fmt(n){let x=Number(n);return Number.isFinite(x)?x.toLocaleString("en-US",{maximumFractionDigits:x<1?8:2}):"--"}
 function compact(n){let x=Number(n);if(!Number.isFinite(x))return"--";if(x>=1e9)return(x/1e9).toFixed(2)+"B";if(x>=1e6)return(x/1e6).toFixed(2)+"M";if(x>=1e3)return(x/1e3).toFixed(2)+"K";return x.toFixed(2)}
 function pct(n){let x=Number(n);return(x>=0?"+":"")+x.toFixed(2)+"%"}
 function safeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function api(path){const r=await fetch(API+path);if(!r.ok)throw Error("Binance API "+r.status);return r.json()}
-
-// NAVIGATION
+async function api(path){
+ let errors=[];
+ for(let i=0;i<APIS.length;i++){
+  let host=(apiHost+i)%APIS.length;
+  try{
+   let r=await fetch(APIS[host]+path,{cache:"no-store"});
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   let data=await r.json();
+   if(data&&data.code&&data.msg)throw new Error(data.msg);
+   apiHost=host;return data;
+  }catch(e){errors.push(e.message)}
+ }
+ throw new Error("Binance connection failed: "+errors.join(" | "));
+}
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- document.getElementById(id).classList.add("active");
- document.getElementById("topTitle").textContent=titles[id];
- document.getElementById("sidebar").classList.remove("open");
- if(id==="overview"){setTimeout(()=>{if(chart)chart.applyOptions({width:document.getElementById("chart").clientWidth});},100)}
+ let page=document.getElementById(id);if(page)page.classList.add("active");
+ document.getElementById("topTitle").textContent=titles[id]||"NEXORA";
+ document.getElementById("sidebar").classList.remove("open");document.getElementById("overlay").classList.remove("show");
  if(id==="signals"&&!signalResults.length)loadSignals();
+ if((id==="markets"||id==="volatile")&&!allMarkets.length)loadMarkets();
+ if(id==="overview"&&!chart)loadChart();
+ if(id==="overview"&&chart)setTimeout(resizeChart,100);
 }
 document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
-
-// MARKET DATA
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open");document.getElementById("overlay").classList.toggle("show")}
 async function loadMarkets(){
+ const table=document.getElementById("marketTable");
  try{
   const [info,tickers]=await Promise.all([api("/fapi/v1/exchangeInfo"),api("/fapi/v1/ticker/24hr")]);
-  const valid=new Set(info.symbols.filter(s=>s.status==="TRADING"&&s.contractType==="PERPETUAL"&&s.quoteAsset==="USDT").map(s=>s.symbol));
-  allMarkets=tickers.filter(t=>valid.has(t.symbol)).map(t=>({symbol:t.symbol,price:+t.lastPrice,change:+t.priceChangePercent,high:+t.highPrice,low:+t.lowPrice,volume:+t.quoteVolume})).sort((a,b)=>b.volume-a.volume);
+  validPairs=new Set(info.symbols.filter(s=>s.status==="TRADING"&&s.contractType==="PERPETUAL"&&s.quoteAsset==="USDT").map(s=>s.symbol));
+  allMarkets=tickers.filter(t=>validPairs.has(t.symbol)).map(t=>({symbol:t.symbol,price:+t.lastPrice,change:+t.priceChangePercent,high:+t.highPrice,low:+t.lowPrice,volume:+t.quoteVolume})).sort((a,b)=>b.volume-a.volume);
   document.getElementById("pairCount").textContent=allMarkets.length;
-  document.getElementById("marketVolume").textContent="$"+compact(allMarkets.reduce((a,b)=>a+b.volume,0));
-  populatePairSearch();
-  renderMarkets();
-  updateOverview();
- }catch(e){console.error(e);document.getElementById("marketTable").innerHTML='<tr><td colspan="7">Binance market data unavailable. Please refresh.</td></tr>'}
+  document.getElementById("marketVolume").textContent="$"+compact(allMarkets.reduce((s,x)=>s+x.volume,0));
+  const options=Array.from(validPairs).sort().map(s=>`<option value="${s}">`).join("");
+  document.getElementById("pairOptions").innerHTML=options;
+  renderMarketTables();updateOverviewStats();updateMovers();
+ }catch(e){console.error(e);table.innerHTML=`<tr><td colspan="7">${safeText(e.message)}</td></tr>`;document.getElementById("chartStatus").textContent=e.message}
 }
-function populatePairSearch(){
- const list=document.getElementById("pairOptions");
- list.innerHTML=allMarkets.map(m=>`<option value="${m.symbol}"></option>`).join("");
-}
-function renderMarkets(){
+function renderMarketTables(){
  const q=(document.getElementById("coinSearch")?.value||"").toUpperCase().trim();
  const filtered=allMarkets.filter(m=>m.symbol.includes(q));
- document.getElementById("marketTable").innerHTML=filtered.slice(0,300).map(m=>`
- <tr><td class="coin">${m.symbol}</td><td>${fmt(m.price)}</td><td class="${m.change>=0?"green":"red"}">${pct(m.change)}</td><td>${fmt(m.high)}</td><td>${fmt(m.low)}</td><td>$${compact(m.volume)}</td><td><button class="small-btn" onclick="selectCoin('${m.symbol}')">CHART</button></td></tr>`).join("")||'<tr><td colspan="7">No matching pairs.</td></tr>';
-
- const movers=allMarkets.slice().sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,10);
- document.getElementById("moversTable").innerHTML=movers.map(m=>`<tr><td class="coin">${m.symbol}</td><td>${fmt(m.price)}</td><td class="${m.change>=0?"green":"red"}">${pct(m.change)}</td><td>$${compact(m.volume)}</td><td><button class="small-btn" onclick="selectCoin('${m.symbol}')">OPEN</button></td></tr>`).join("");
-
- const vol=allMarkets.filter(m=>Math.abs(m.change)>=5).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change));
- document.getElementById("volatileCount").textContent=vol.length;
+ document.getElementById("marketTable").innerHTML=filtered.slice(0,250).map(m=>`<tr><td class="coin">${m.symbol}</td><td>${fmt(m.price)}</td><td class="${m.change>=0?"green":"red"}">${pct(m.change)}</td><td>${fmt(m.high)}</td><td>${fmt(m.low)}</td><td>$${compact(m.volume)}</td><td><button class="small-btn" onclick="selectCoin('${m.symbol}')">CHART</button></td></tr>`).join("")||'<tr><td colspan="7">No matching coins found.</td></tr>';
+ const v=allMarkets.filter(m=>Math.abs(m.change)>=5).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change));
+ document.getElementById("volatileCount").textContent=v.length;
  document.getElementById("topGainer").textContent=allMarkets.slice().sort((a,b)=>b.change-a.change)[0]?.symbol||"--";
  document.getElementById("topLoser").textContent=allMarkets.slice().sort((a,b)=>a.change-b.change)[0]?.symbol||"--";
- document.getElementById("volatileTable").innerHTML=vol.slice(0,100).map(m=>`<tr><td class="coin">${m.symbol}</td><td>${fmt(m.price)}</td><td class="${m.change>=0?"green":"red"}">${pct(m.change)}</td><td>${fmt(m.high)}</td><td>${fmt(m.low)}</td><td>$${compact(m.volume)}</td><td><button class="small-btn" onclick="selectCoin('${m.symbol}')">CHART</button></td></tr>`).join("")||'<tr><td colspan="7">No highly volatile pairs right now.</td></tr>';
+ document.getElementById("volatileTable").innerHTML=v.slice(0,50).map(m=>`<tr><td class="coin">${m.symbol}</td><td>${fmt(m.price)}</td><td class="${m.change>=0?"green":"red"}">${pct(m.change)}</td><td>${fmt(m.high)}</td><td>${fmt(m.low)}</td><td>$${compact(m.volume)}</td></tr>`).join("")||'<tr><td colspan="6">No pairs currently meet the threshold.</td></tr>';
 }
-function updateOverview(){
- for(const sym of ["BTCUSDT","ETHUSDT"]){
-  const m=allMarkets.find(x=>x.symbol===sym);if(!m)continue;
-  const p=sym==="BTCUSDT"?"btc":"eth";
-  document.getElementById(p+"Price").textContent="$"+fmt(m.price);
-  document.getElementById(p+"Change").textContent=pct(m.change)+" in 24 hours";
-  document.getElementById(p+"Change").className="stat-note "+(m.change>=0?"green":"red");
- }
+function updateOverviewStats(){
+ for(const s of ["BTCUSDT","ETHUSDT"]){let m=allMarkets.find(x=>x.symbol===s);if(!m)continue;let p=s==="BTCUSDT"?"btc":"eth";document.getElementById(p+"Price").textContent="$"+fmt(m.price);let el=document.getElementById(p+"Change");el.textContent=pct(m.change)+" in 24 hours";el.className="stat-note "+(m.change>=0?"green":"red")}
 }
-document.getElementById("coinSearch").addEventListener("input",renderMarkets);
-
-// CHART SYSTEM: ALL USDT PERPETUAL PAIRS
+function updateMovers(){let top=allMarkets.slice().sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,8);document.getElementById("moversTable").innerHTML=top.map(m=>`<tr><td class="coin">${m.symbol}</td><td>${fmt(m.price)}</td><td class="${m.change>=0?"green":"red"}">${pct(m.change)}</td><td>$${compact(m.volume)}</td><td><span class="pill ${m.change>0?"pill-up":m.change<0?"pill-down":"pill-neutral"}">PERPETUAL</span></td></tr>`).join("")}
+document.getElementById("coinSearch").addEventListener("input",renderMarketTables);
 function initChart(){
- if(chart)return true;
- const el=document.getElementById("chart");
- if(!window.LightweightCharts){document.getElementById("chartStatus").textContent="Chart library did not load.";return false}
- chart=LightweightCharts.createChart(el,{
-  width:Math.max(el.clientWidth,300),height:350,
-  layout:{background:{color:"#0d1723"},textColor:"#8295a9"},
-  grid:{vertLines:{color:"#1a2937"},horzLines:{color:"#1a2937"}},
-  rightPriceScale:{borderColor:"#26384a"},
-  timeScale:{borderColor:"#26384a",timeVisible:true,secondsVisible:false},
-  crosshair:{mode:1}
- });
- candleSeries=chart.addCandlestickSeries({
-  upColor:"#00e6a0",downColor:"#ff4d70",
-  borderUpColor:"#00e6a0",borderDownColor:"#ff4d70",
-  wickUpColor:"#00e6a0",wickDownColor:"#ff4d70"
- });
- if(window.ResizeObserver)new ResizeObserver(()=>{if(chart)chart.applyOptions({width:Math.max(el.clientWidth,300)})}).observe(el);
- return true;
+ if(chart)return;
+ const el=document.getElementById("chart");if(!el||!window.LightweightCharts)throw new Error("Chart library did not load. Refresh the page.");
+ chart=LightweightCharts.createChart(el,{width:el.clientWidth,height:350,layout:{background:{color:"#0b1724"},textColor:"#849bad"},grid:{vertLines:{color:"#1a2937"},horzLines:{color:"#1a2937"}},rightPriceScale:{borderColor:"#26384a"},timeScale:{borderColor:"#26384a",timeVisible:true},crosshair:{mode:1}});
+ candleSeries=chart.addCandlestickSeries({upColor:"#00edaa",downColor:"#ff5277",borderUpColor:"#00edaa",borderDownColor:"#ff5277",wickUpColor:"#00edaa",wickDownColor:"#ff5277"});
+ if(window.ResizeObserver)new ResizeObserver(resizeChart).observe(el);
 }
+function resizeChart(){let el=document.getElementById("chart");if(chart&&el&&el.clientWidth>0)chart.applyOptions({width:el.clientWidth})}
 async function loadChart(){
- const symbol=document.getElementById("chartSearch").value.trim().toUpperCase();
- const interval=document.getElementById("chartInterval").value;
- if(!/^[A-Z0-9]+USDT$/.test(symbol)){document.getElementById("chartStatus").textContent="Enter a valid USDT pair, for example SOLUSDT.";return}
- if(allMarkets.length&&!allMarkets.some(m=>m.symbol===symbol)){document.getElementById("chartStatus").textContent=symbol+" is not an active USDT perpetual contract.";return}
- const thisRequest=++chartRequest;
- document.getElementById("chartStatus").textContent="Loading "+symbol+" chart...";
- if(!initChart())return;
+ const req=++chartRequest, status=document.getElementById("chartStatus");
  try{
-  const data=await api(`/fapi/v1/klines?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(interval)}&limit=300`);
-  if(thisRequest!==chartRequest)return;
-  if(!data.length)throw Error("No candle data returned");
-  const candles=data.map(k=>({time:Math.floor(k[0]/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4]}));
-  candleSeries.setData(candles);
-  chart.timeScale().fitContent();
-  document.getElementById("chartStatus").textContent=symbol+" · "+interval+" · "+candles.length+" candles loaded";
+  const symbol=document.getElementById("chartPair").value.toUpperCase().trim();
+  const interval=document.getElementById("chartInterval").value;
+  if(!/^[A-Z0-9]{2,30}USDT$/.test(symbol))throw new Error("Enter a valid USDT pair, e.g. SOLUSDT.");
+  if(validPairs.size&&!validPairs.has(symbol))throw new Error(symbol+" is not an active USDT perpetual pair.");
+  status.textContent="Loading "+symbol+" chart...";
+  initChart();
+  const data=await api(`/fapi/v1/klines?symbol=${encodeURIComponent(symbol)}&interval=${interval}&limit=300`);
+  if(req!==chartRequest)return;
+  if(!Array.isArray(data)||!data.length)throw new Error("No candle data returned for "+symbol);
+  candleSeries.setData(data.map(k=>({time:Math.floor(k[0]/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4]})));
+  chart.timeScale().fitContent();resizeChart();
+  status.textContent="Connected · "+symbol+" · "+interval+" · "+data.length+" candles";
   document.getElementById("signalPair").textContent=symbol+" · "+interval.toUpperCase();
   analyzeOne(symbol,data);
- }catch(e){
-  if(thisRequest!==chartRequest)return;
-  console.error(e);
-  document.getElementById("chartStatus").textContent="Chart error for "+symbol+": "+e.message;
- }
+ }catch(e){console.error(e);if(req===chartRequest)status.textContent="Chart error: "+e.message}
 }
-async function selectCoin(symbol){
- document.getElementById("chartSearch").value=symbol;
- showPage("overview");
- await loadChart();
-}
+async function selectCoin(symbol){document.getElementById("chartPair").value=symbol;showPage("overview");await loadChart()}
+document.getElementById("chartPair").addEventListener("keydown",e=>{if(e.key==="Enter")loadChart()});
+document.getElementById("chartPair").addEventListener("change",()=>loadChart());
 document.getElementById("chartInterval").addEventListener("change",loadChart);
-document.getElementById("chartSearch").addEventListener("keydown",e=>{if(e.key==="Enter")loadChart()});
 
-// TECHNICAL INDICATORS
-function ema(v,p){if(v.length<p)return null;let x=v.slice(0,p).reduce((a,b)=>a+b,0)/p;const k=2/(p+1);for(let i=p;i<v.length;i++)x=v[i]*k+x*(1-k);return x}
-function rsi(v,p=14){if(v.length<=p)return 50;let g=0,l=0;for(let i=v.length-p;i<v.length;i++){const d=v[i]-v[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+g/l)}
+function ema(v,p){if(v.length<p)return null;let k=2/(p+1),r=v.slice(0,p).reduce((a,b)=>a+b,0)/p;for(let i=p;i<v.length;i++)r=v[i]*k+r*(1-k);return r}
+function rsi(v,p=14){if(v.length<=p)return 50;let g=0,l=0;for(let i=v.length-p;i<v.length;i++){let d=v[i]-v[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+g/l)}
 function calculateSignal(data){
- const c=data.map(k=>+k[4]),price=c[c.length-1],e9=ema(c,9),e21=ema(c,21),rv=rsi(c);
- if(e9===null||e21===null)return null;
- let score=50;
- score+=e9>e21?20:-20;
- score+=price>e9?10:-10;
- if(rv>50&&rv<70)score+=10;else if(rv<50&&rv>30)score-=10;
- score=Math.max(0,Math.min(100,score));
- let direction="WAIT";
- if(score>=65&&rv<75)direction="LONG";
- else if(score<=35&&rv>25)direction="SHORT";
- const risk=price*.01;
- return{price,rv,e9,e21,score,direction,sl:direction==="LONG"?price-risk:direction==="SHORT"?price+risk:price,tp:direction==="LONG"?price+2*risk:direction==="SHORT"?price-2*risk:price,trend:e9>e21?"BULLISH":"BEARISH"};
+ const c=data.map(k=>+k[4]),price=c[c.length-1],e9=ema(c,9),e21=ema(c,21),rv=rsi(c,14);
+ if(e9===null||e21===null||!Number.isFinite(price))return null;
+ let score=50;if(e9>e21)score+=20;else score-=20;if(price>e9)score+=10;else score-=10;if(rv>50&&rv<70)score+=10;else if(rv<50&&rv>30)score-=10;
+ score=Math.max(0,Math.min(100,score));let direction="WAIT";if(score>=65&&rv<75)direction="LONG";else if(score<=35&&rv>25)direction="SHORT";
+ let risk=price*.01;return{price,rv,e9,e21,score,direction,sl:direction==="LONG"?price-risk:direction==="SHORT"?price+risk:price,tp:direction==="LONG"?price+risk*2:direction==="SHORT"?price-risk*2:price,trend:e9>e21?"BULLISH":"BEARISH"}
 }
 function analyzeOne(symbol,data){
  const s=calculateSignal(data);if(!s)return;
- const d=document.getElementById("signalDirection");
- d.textContent=s.direction;d.className="signal-direction "+(s.direction==="LONG"?"":s.direction==="SHORT"?"short":"wait");
- document.getElementById("signalScore").textContent=s.score+" / 100";
- document.getElementById("scoreBar").style.width=s.score+"%";
- document.getElementById("signalEntry").textContent=fmt(s.price);
- document.getElementById("signalSL").textContent=fmt(s.sl);
- document.getElementById("signalTP").textContent=fmt(s.tp);
- document.getElementById("signalRSI").textContent=s.rv.toFixed(2);
- document.getElementById("signalTrend").textContent=s.trend;
+ let d=document.getElementById("signalDirection");d.textContent=s.direction;d.className="signal-direction "+(s.direction==="LONG"?"":s.direction==="SHORT"?"short":"wait");
+ document.getElementById("signalScore").textContent=s.score+" / 100";document.getElementById("scoreBar").style.width=s.score+"%";
+ document.getElementById("signalEntry").textContent=fmt(s.price);document.getElementById("signalSL").textContent=fmt(s.sl);document.getElementById("signalTP").textContent=fmt(s.tp);document.getElementById("signalRSI").textContent=s.rv.toFixed(2);document.getElementById("signalTrend").textContent=s.trend;
 }
 async function loadSignals(){
- const body=document.getElementById("signalsTable");
- body.innerHTML='<tr><td colspan="7">Scanning markets...</td></tr>';
+ let tbody=document.getElementById("signalsTable");tbody.innerHTML='<tr><td colspan="7">Scanning markets...</td></tr>';
  try{
   if(!allMarkets.length)await loadMarkets();
-  const selected=allMarkets.slice(0,15);
-  const results=await Promise.all(selected.map(async m=>{
-   try{const data=await api(`/fapi/v1/klines?symbol=${m.symbol}&interval=15m&limit=100`);return{symbol:m.symbol,...calculateSignal(data)}}catch(e){return null}
-  }));
-  signalResults=results.filter(Boolean);
-  const longs=signalResults.filter(x=>x.direction==="LONG").length,shorts=signalResults.filter(x=>x.direction==="SHORT").length;
-  document.getElementById("analyzedCount").textContent=signalResults.length;
-  document.getElementById("longCount").textContent=longs;
-  document.getElementById("shortCount").textContent=shorts;
-  document.getElementById("waitCount").textContent=signalResults.length-longs-shorts;
-  body.innerHTML=signalResults.map(s=>`<tr><td class="coin">${s.symbol}</td><td><span class="pill ${s.direction==="LONG"?"pill-up":s.direction==="SHORT"?"pill-down":"pill-neutral"}">${s.direction}</span></td><td>${fmt(s.price)}</td><td>${s.rv.toFixed(1)}</td><td class="${s.trend==="BULLISH"?"green":"red"}">${s.trend}</td><td>${s.score}/100</td><td><button class="small-btn" onclick="selectCoin('${s.symbol}')">CHART</button></td></tr>`).join("")||'<tr><td colspan="7">No signals available.</td></tr>';
- }catch(e){body.innerHTML='<tr><td colspan="7">Scanner unavailable. Please retry.</td></tr>'}
+  let selected=allMarkets.slice(0,12);
+  let results=await Promise.all(selected.map(async m=>{try{let d=await api(`/fapi/v1/klines?symbol=${m.symbol}&interval=15m&limit=100`);let s=calculateSignal(d);return s?{symbol:m.symbol,...s}:null}catch(e){return null}}));
+  signalResults=results.filter(Boolean);let longs=signalResults.filter(s=>s.direction==="LONG").length,shorts=signalResults.filter(s=>s.direction==="SHORT").length;
+  document.getElementById("analyzedCount").textContent=signalResults.length;document.getElementById("longCount").textContent=longs;document.getElementById("shortCount").textContent=shorts;document.getElementById("waitCount").textContent=signalResults.length-longs-shorts;
+  tbody.innerHTML=signalResults.map(s=>`<tr><td class="coin">${s.symbol}</td><td><span class="pill ${s.direction==="LONG"?"pill-up":s.direction==="SHORT"?"pill-down":"pill-neutral"}">${s.direction}</span></td><td>${fmt(s.price)}</td><td>${s.rv.toFixed(1)}</td><td class="${s.trend==="BULLISH"?"green":"red"}">${s.trend}</td><td>${s.score}/100</td><td><button class="small-btn" onclick="selectCoin('${s.symbol}')">CHART</button></td></tr>`).join("")||'<tr><td colspan="7">No signals available.</td></tr>';
+ }catch(e){tbody.innerHTML=`<tr><td colspan="7">${safeText(e.message)}</td></tr>`}
 }
-
-// FIREBASE AUTH
-function setAuthMode(mode){
- authMode=mode;
- document.getElementById("loginTab").classList.toggle("active",mode==="login");
- document.getElementById("signupTab").classList.toggle("active",mode==="signup");
- document.getElementById("authSubmit").textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";
- document.getElementById("authMessage").innerHTML="";
-}
-function authMessage(msg,type=""){document.getElementById("authMessage").innerHTML=`<div class="alert ${type}">${safeText(msg)}</div>`}
-function authError(code){
- const m={"auth/email-already-in-use":"Email already registered.","auth/invalid-email":"Invalid email address.","auth/weak-password":"Password must be at least 6 characters.","auth/user-not-found":"Account not found.","auth/wrong-password":"Incorrect password.","auth/invalid-credential":"Incorrect email or password.","auth/too-many-requests":"Too many attempts. Try later.","auth/network-request-failed":"Network error."};
- return m[code]||"Authentication error: "+code;
-}
+function setAuthMode(mode){authMode=mode;document.getElementById("loginTab").classList.toggle("active",mode==="login");document.getElementById("signupTab").classList.toggle("active",mode==="signup");document.getElementById("authSubmit").textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";document.getElementById("authMessage").innerHTML=""}
+function showAuthMessage(msg,type=""){document.getElementById("authMessage").innerHTML=`<div class="alert ${type}">${safeText(msg)}</div>`}
 async function handleAuth(e){
- e.preventDefault();
- if(!auth){authMessage("Firebase is not connected.","error");return}
- const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,btn=document.getElementById("authSubmit");
- btn.disabled=true;
+ e.preventDefault();if(!auth){showAuthMessage("Firebase is not connected. Check Firebase configuration.","error");return}
+ let email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,btn=document.getElementById("authSubmit");btn.disabled=true;btn.textContent="PLEASE WAIT...";
  try{
-  if(authMode==="signup"){
-   const result=await auth.createUserWithEmailAndPassword(email,password);
-   await result.user.sendEmailVerification();
-   authMessage("Account created. Verify the email sent to your inbox, then log in.","success");
-   await auth.signOut();
-  }else{
-   const result=await auth.signInWithEmailAndPassword(email,password);
-   await result.user.reload();
-   if(!result.user.emailVerified){await auth.signOut();authMessage("Please verify your email before logging in.","error")}
-   else{await createUserProfile(result.user);authMessage("Login successful!","success")}
-  }
- }catch(err){authMessage(authError(err.code),"error")}
+  if(authMode==="signup"){let result=await auth.createUserWithEmailAndPassword(email,password);await result.user.sendEmailVerification();showAuthMessage("Account created. Verification email sent. Verify your email, then log in.","success");await auth.signOut()}
+  else{let result=await auth.signInWithEmailAndPassword(email,password);await result.user.reload();if(!result.user.emailVerified){await auth.signOut();showAuthMessage("Please verify your email first. Check inbox or spam folder.","error")}else{await createUserProfile(result.user);showAuthMessage("Login successful!","success")}}
+ }catch(err){showAuthMessage(authError(err.code),"error")}
  finally{btn.disabled=false;btn.textContent=authMode==="login"?"LOGIN":"CREATE ACCOUNT"}
 }
+function authError(code){let m={"auth/email-already-in-use":"This email is already registered.","auth/invalid-email":"Please enter a valid email.","auth/weak-password":"Password must contain at least 6 characters.","auth/user-not-found":"Account not found.","auth/wrong-password":"Incorrect password.","auth/invalid-credential":"Incorrect email or password.","auth/too-many-requests":"Too many attempts. Try again later.","auth/network-request-failed":"Network error. Check internet."};return m[code]||("Authentication error: "+code)}
 async function createUserProfile(user){
- if(!db)return;
- const ref=db.collection("users").doc(user.uid),snap=await ref.get();
- if(!snap.exists){
-  await ref.set({email:user.email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),premium:false,membershipStatus:"free",membershipExpiry:null});
- }
+ if(!db||!user)return;let ref=db.collection("users").doc(user.uid),snap=await ref.get();
+ if(!snap.exists)await ref.set({email:user.email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),premium:false,membershipStatus:"free",membershipExpiry:null});
  userProfile=(await ref.get()).data()||null;
 }
-async function resetPassword(){
- const email=document.getElementById("authEmail").value.trim();
- if(!email){authMessage("Enter your email first.","error");return}
- try{await auth.sendPasswordResetEmail(email);authMessage("Password reset email sent.","success")}catch(e){authMessage(authError(e.code),"error")}
+async function resetPassword(){let email=document.getElementById("authEmail").value.trim();if(!email){showAuthMessage("Enter your email address first.","error");return}try{await auth.sendPasswordResetEmail(email);showAuthMessage("Password reset email sent.","success")}catch(e){showAuthMessage(authError(e.code),"error")}}
+async function logout(){try{await auth.signOut();showAuthMessage("You have logged out.","success")}catch(e){console.error(e)}}
+function updateAccountUI(user,profile){
+ document.getElementById("topEmail").textContent=user?user.email:"Guest Account";let details=document.getElementById("accountDetails");
+ if(!user){details.style.display="none";document.getElementById("premiumStatus").textContent="Login first to submit your membership request.";return}
+ details.style.display="block";document.getElementById("accountEmail").textContent=user.email||"";document.getElementById("accountVerified").textContent=user.emailVerified?"Verified":"Not verified";
+ document.getElementById("accountMembership").textContent=profile?.membershipStatus||"FREE";
+ document.getElementById("premiumStatus").textContent=profile?.membershipStatus==="pending"?"Your premium request is pending verification.":profile?.premium?"Premium account active.":"Login and submit your membership request."
 }
-async function logout(){if(auth)await auth.signOut()}
-function updateAccount(user,profile){
- document.getElementById("topEmail").textContent=user?user.email:"Guest Account";
- document.getElementById("accountDetails").style.display=user?"block":"none";
- if(user){
-  document.getElementById("accountEmail").textContent=user.email;
-  document.getElementById("accountVerified").textContent=user.emailVerified?"Verified":"Not verified";
-  document.getElementById("accountMembership").textContent=profile?.membershipStatus||"free";
-  document.getElementById("premiumStatus").textContent=profile?.membershipStatus==="pending"?"Premium request pending verification.":profile?.premium?"Premium active.":"Submit a request after payment.";
- }
-}
-if(auth){
- auth.onAuthStateChanged(async user=>{
-  currentUser=user;userProfile=null;
-  if(user&&user.emailVerified&&db){
-   try{const s=await db.collection("users").doc(user.uid).get();userProfile=s.exists?s.data():null}catch(e){console.error("Profile read error",e)}
-  }
-  updateAccount(user&&user.emailVerified?user:null,userProfile);
- });
-}
-
-// PREMIUM
+if(auth){auth.onAuthStateChanged(async user=>{
+ currentUser=user;userProfile=null;
+ if(user&&user.emailVerified){try{let snap=await db.collection("users").doc(user.uid).get();userProfile=snap.exists?snap.data():null}catch(e){console.error("Profile read error",e)}}
+ updateAccountUI(user&&user.emailVerified?user:null,userProfile)
+})}
 async function requestPremium(){
- if(!currentUser||!currentUser.emailVerified){alert("Please login with your verified email first.");showPage("account");return}
- if(!db){alert("Database unavailable.");return}
- try{
-  await db.collection("users").doc(currentUser.uid).update({membershipStatus:"pending",membershipRequestAt:firebase.firestore.FieldValue.serverTimestamp()});
-  userProfile={...(userProfile||{}),membershipStatus:"pending"};
-  updateAccount(currentUser,userProfile);
-  alert("Request submitted. Send payment proof through WhatsApp for manual verification.");
- }catch(e){console.error(e);alert("Could not submit request. Check Firestore Rules and profile document.")}
+ if(!currentUser||!currentUser.emailVerified){alert("Please login with a verified email first.");showPage("account");return}
+ if(!db){alert("Database is not connected.");return}
+ try{let ref=db.collection("users").doc(currentUser.uid);await ref.update({membershipStatus:"pending",membershipRequestAt:firebase.firestore.FieldValue.serverTimestamp()});userProfile={...(userProfile||{}),membershipStatus:"pending"};updateAccountUI(currentUser,userProfile);alert("Premium request submitted. Send payment confirmation on WhatsApp for manual verification.")}
+ catch(e){console.error(e);alert("Request could not be submitted. Check Firestore Rules and user profile.")}
 }
-function copyPayment(){navigator.clipboard?.writeText("823926351").then(()=>alert("Payment ID copied.")).catch(()=>alert("Binance Pay ID: 823926351"))}
-
-// START
-async function start(){
- document.getElementById("chartSearch").value="BTCUSDT";
- await loadMarkets();
- await loadChart();
- await loadSignals();
-}
+function copyPayment(){if(navigator.clipboard)navigator.clipboard.writeText("823926351").then(()=>alert("Binance Pay ID copied.")).catch(()=>alert("Binance Pay ID: 823926351"));else alert("Binance Pay ID: 823926351")}
+async function start(){await loadMarkets();await loadChart();await loadSignals()}
 start();
 setInterval(loadMarkets,60000);
+setInterval(()=>{if(document.getElementById("overview").classList.contains("active"))loadChart()},60000);
+setInterval(()=>{if(document.getElementById("signals").classList.contains("active"))loadSignals()},120000);
 </script>
 </body>
 </html>

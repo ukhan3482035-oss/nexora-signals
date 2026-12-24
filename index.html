@@ -194,14 +194,33 @@ let data={},selected="BTCUSDT",chart=null,chart2=null,refreshing=false;
 const fmt=n=>Number.isFinite(n)?n.toLocaleString("en-US",{maximumFractionDigits:6}):"--";
 function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2300)}
 function toggleSidebar(){$("sidebar").classList.toggle("open")}
-function navigate(page){
+ function navigate(page){
  document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
  document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+
  $(page).classList.add("active");
- const titles={overview:["Market Overview","Institutional market intelligence terminal"],charts:["Live Charts","Advanced price action analysis"],signals:["Signal Intelligence","Technical trading opportunities"],markets:["Markets Scanner","20 USDT perpetual futures markets"],volatility:["Volatility Radar","Dynamic ATR volatility ranking"],premium:["Premium Membership","Unlock NEXORA premium access"],settings:["Terminal Settings","Configure your terminal"]};
- $("pageTitle").textContent=titles[page][0];$("pageSub").textContent=titles[page][1];
+
+ const titles={
+ overview:["Market Overview","Institutional market intelligence terminal"],
+ charts:["Live Charts","Advanced price action analysis"],
+ signals:["Signal Intelligence","Technical trading opportunities"],
+ markets:["Markets Scanner","20 USDT perpetual futures markets"],
+ volatility:["Volatility Radar","Dynamic ATR volatility ranking"],
+ premium:["Premium Membership","Unlock NEXORA premium access"],
+ settings:["Terminal Settings","Configure your terminal"]
+ };
+
+ $("pageTitle").textContent=titles[page][0];
+ $("pageSub").textContent=titles[page][1];
+
  $("sidebar").classList.remove("open");
- if(page==="charts")setTimeout(()=>{makeChart("chart2",selected,$("timeframe").value,true)},100);
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(page==="charts"){
+  setTimeout(()=>makeChart("chart2",selected,$("timeframe").value,true),100);
+ }
+}
 }
 document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 function ema(a,p){let k=2/(p+1),v=a[0];let out=[v];for(let i=1;i<a.length;i++){v=a[i]*k+v*(1-k);out.push(v)}return out}

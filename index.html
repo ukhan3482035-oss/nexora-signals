@@ -1,33 +1,293 @@
-Ubaid! Aapki `index.html` file mil gayi hai. Maine iska upgraded version bana diya hai. 🚀
 
-### **NEXORA SIGNALS — Upgrade 1**
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA SIGNALS — Futures Intelligence</title>
+<style>
+:root {
+ --bg:#07100d; --panel:#0d1914; --line:#1c3528;
+ --text:#e8f5ed; --muted:#8ba596;
+ --green:#35e58b; --red:#ff6575; --yellow:#f4c95d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font:15px/1.5 Arial,sans-serif
+}
+.wrap{max-width:1200px;margin:auto;padding:25px 18px}
+.top,.head{display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
+.logo span,h1 span{color:var(--green)}
+.status{color:var(--green);font-size:12px}
+h1{font-size:clamp(30px,5vw,50px);margin:35px 0 10px}
+.muted,small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0}
+.box,.panel{background:var(--panel);border:1px solid var(--line);
+ border-radius:14px;padding:17px}
+.box strong{display:block;font-size:22px;margin-top:5px}
+.panel{margin-top:17px}
+.head{margin-bottom:15px}
+h2{font-size:19px;margin:0}
+select,input,button{
+ background:#09150f;color:var(--text);border:1px solid #294535;
+ border-radius:8px;padding:10px;font-size:14px
+}
+button{color:var(--green);cursor:pointer}
+.chart{height:480px;overflow:hidden;border-radius:10px}
+iframe{width:100%;height:100%;border:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.signal{background:#09150f;border:1px solid var(--line);
+ border-radius:12px;padding:15px}
+.signal h3{margin-top:0}
+.tag{color:var(--green);font-weight:bold}
+.short{color:var(--red)}.wait{color:var(--yellow)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metric{background:#13231a;padding:9px;border-radius:7px}
+.metric small{display:block}
+.metric b{font-size:13px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#14271c}
+.tablewrap{overflow:auto;max-height:450px}
+.green{color:var(--green)}.red{color:var(--red)}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:750px){
+ .grid{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:1fr}
+ .chart{height:380px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
 
-Updated HTML ready
+<div class="top">
+ <div class="logo">NEXORA <span>SIGNALS</span></div>
+ <div class="status" id="connection">● CONNECTING...</div>
+</div>
 
-- Live Binance Futures market data refresh every 30 seconds.
-- 100+ active USDT perpetual pairs.
-- Dynamic coin selection.
-- 1m, 5m, 15m, 1h, 4h aur 1D chart timeframes.
-- Market Watch se coin select karne par chart change hoga.
-- Existing dark neon-green design preserved.
+<h1>Trade with a <span>clearer view.</span></h1>
+<p class="muted">Market data, advanced charts and signal research — in one workspace.</p>
 
-**Updated website file**
+<div class="grid">
+ <div class="box"><small>Tracked Futures Pairs</small><strong id="pairCount">Loading</strong></div>
+ <div class="box"><small>Selected Market</small><strong id="selected">BTCUSDT</strong></div>
+ <div class="box"><small>Live Mark Price</small><strong id="price">Loading</strong></div>
+ <div class="box"><small>24h Change</small><strong id="change">Loading</strong></div>
+</div>
 
-**nexora_signals_upgrade.html**
+<section class="panel">
+ <div class="head">
+  <h2>ADVANCED CHART · <span id="chartTitle">BTCUSDT</span></h2>
+  <div>
+   <select id="pair"><option>BTCUSDT</option></select>
+   <select id="tf">
+    <option value="1">1m</option>
+    <option value="5">5m</option>
+    <option value="15" selected>15m</option>
+    <option value="60">1h</option>
+    <option value="240">4h</option>
+    <option value="D">1D</option>
+   </select>
+  </div>
+ </div>
+ <div class="chart"><iframe id="tv"></iframe></div>
+ <p class="note">Chart powered by TradingView.</p>
+</section>
 
-Updated HTML source
+<section class="panel">
+ <div class="head">
+  <h2>AI SIGNAL FEED · RULE-BASED ENGINE</h2>
+  <button id="refresh">Refresh Analysis</button>
+ </div>
+ <div class="cards" id="signals">
+  <div class="signal">Loading analysis...</div>
+ </div>
+ <p class="note">
+ Experimental RSI, MACD and EMA strategy. Signals are not guaranteed
+ or personalized financial advice. Test before trading.
+ </p>
+</section>
 
-Download updated HTML
+<section class="panel">
+ <div class="head">
+  <h2>MARKET WATCH</h2>
+  <input id="search" placeholder="Search pair...">
+ </div>
+ <div class="tablewrap">
+  <table>
+   <thead><tr><th>Pair</th><th>Mark Price</th><th>24h Change</th><th>Volume</th></tr></thead>
+   <tbody id="rows"><tr><td colspan="4">Loading markets...</td></tr></tbody>
+  </table>
+ </div>
+</section>
 
-### **GitHub par upload kaise karna hai**
+<p class="note" style="text-align:center">NEXORA SIGNALS · Futures Research Workspace</p>
+</div>
 
-1. File download karo.
-2. GitHub repository kholo.
-3. Existing `index.html` open karo.
-4. Edit par click karo.
-5. Purana code replace karke updated file ka complete code paste karo.
-6. Commit changes karo.
+<script>
+const API="https://fapi.binance.com";
+let markets=[],symbol="BTCUSDT",interval="15",lastAnalysis=0;
+const el=id=>document.getElementById(id);
 
-**Important:** AI signals abhi demo hain. Real trading signals activate karne ke liye alag tested signal engine banana hoga.
+async function get(url){
+ const r=await fetch(url);
+ if(!r.ok)throw Error("API error "+r.status);
+ return r.json();
+}
+function money(n){
+ return "$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
+}
+function chart(){
+ el("tv").src=
+ "https://s.tradingview.com/widgetembed/?symbol=BINANCE%3A"+
+ symbol+"&interval="+interval+
+ "&theme=dark&style=1&toolbarbg=0B1210&hidesidetoolbar=0"+
+ "&symboledit=1&withdateranges=1&hideideas=1"+
+ "&studies=RSI%40tv-basicstudies%1FMACD%40tv-basicstudies"+
+ "%1FMAExp%40tv-basicstudies&locale=en";
+}
+function choose(s){
+ symbol=s;
+ el("pair").value=s;
+ el("selected").textContent=s;
+ el("chartTitle").textContent=s;
+ chart();updateStats();analyse();
+}
+function updateStats(){
+ const m=markets.find(x=>x.symbol===symbol);
+ if(!m)return;
+ el("price").textContent=money(m.markPrice);
+ let c=Number(m.priceChangePercent);
+ el("change").textContent=(c>=0?"+":"")+c.toFixed(2)+"%";
+ el("change").className=c>=0?"green":"red";
+}
+function renderMarkets(){
+ const q=el("search").value.toUpperCase();
+ el("rows").innerHTML=markets.filter(m=>m.symbol.includes(q))
+ .slice(0,150).map(m=>`
+ <tr data-symbol="${m.symbol}">
+ <td><b>${m.symbol}</b></td>
+ <td>${money(m.markPrice)}</td>
+ <td class="${Number(m.priceChangePercent)>=0?"green":"red"}">
+ ${Number(m.priceChangePercent).toFixed(2)}%</td>
+ <td>${money(m.quoteVolume)}</td></tr>`).join("");
+}
+async function loadMarkets(){
+ try{
+  const [info,tickers,marks]=await Promise.all([
+   get(API+"/fapi/v1/exchangeInfo"),
+   get(API+"/fapi/v1/ticker/24hr"),
+   get(API+"/fapi/v1/premiumIndex")
+  ]);
+  const active=new Set(info.symbols.filter(x=>
+   x.status==="TRADING"&&x.contractType==="PERPETUAL"&&
+   x.quoteAsset==="USDT").map(x=>x.symbol));
+  const mp=new Map(marks.map(x=>[x.symbol,x.markPrice]));
+  markets=tickers.filter(x=>active.has(x.symbol))
+   .map(x=>({...x,markPrice:mp.get(x.symbol)||x.lastPrice}))
+   .sort((a,b)=>Number(b.quoteVolume)-Number(a.quoteVolume));
+  el("pairCount").textContent=markets.length+"+";
+  el("pair").innerHTML=markets.map(x=>
+   `<option value="${x.symbol}">${x.symbol}</option>`).join("");
+  if(!markets.some(x=>x.symbol===symbol))symbol="BTCUSDT";
+  el("pair").value=symbol;
+  el("selected").textContent=symbol;
+  el("chartTitle").textContent=symbol;
+  chart();updateStats();renderMarkets();
+  el("connection").textContent="● BINANCE FUTURES CONNECTED";
+  await analyse();
+ }catch(e){
+  el("connection").textContent="● CONNECTION ISSUE";
+  console.error(e);
+ }
+}
+function ema(a,p){
+ const k=2/(p+1),out=[a[0]];
+ for(let i=1;i<a.length;i++)out.push(a[i]*k+out[i-1]*(1-k));
+ return out;
+}
+function rsi(a,p=14){
+ let g=0,l=0;
+ for(let i=1;i<=p;i++){
+  let d=a[i]-a[i-1];g+=Math.max(d,0);l+=Math.max(-d,0);
+ }
+ g/=p;l/=p;
+ for(let i=p+1;i<a.length;i++){
+  let d=a[i]-a[i-1];
+  g=(g*(p-1)+Math.max(d,0))/p;
+  l=(l*(p-1)+Math.max(-d,0))/p;
+ }
+ return l===0?100:100-100/(1+g/l);
+}
+function atr(k,p=14){
+ let a=[];
+ for(let i=1;i<k.length;i++){
+  let h=+k[i][2],l=+k[i][3],prev=+k[i-1][4];
+  a.push(Math.max(h-l,Math.abs(h-prev),Math.abs(l-prev)));
+ }
+ return a.slice(-p).reduce((x,y)=>x+y,0)/p;
+}
+async function analyseOne(s){
+ let tf=interval==="D"?"1d":interval==="60"?"1h":
+ interval==="240"?"4h":interval+"m";
+ let raw=await get(API+"/fapi/v1/klines?symbol="+s+
+ "&interval="+tf+"&limit=120");
+ let k=raw.slice(0,-1),c=k.map(x=>+x[4]);
+ const e20=ema(c,20),e50=ema(c,50);
+ const f=ema(c,12),slw=ema(c,26);
+ const mac=f.map((x,i)=>x-slw[i]),sig=ema(mac,9);
+ let i=c.length-1,rv=rsi(c),av=atr(k),p=c[i];
+ let side=e20[i]>e50[i]&&mac[i]>sig[i]&&rv>=50&&rv<=70?"LONG":
+ e20[i]<e50[i]&&mac[i]<sig[i]&&rv<=50&&rv>=30?"SHORT":"WAIT";
+ let stop=side==="LONG"?p-1.5*av:side==="SHORT"?p+1.5*av:null;
+ let target=side==="LONG"?p+3*av:side==="SHORT"?p-3*av:null;
+ return {s,p,rv,e20:e20[i],e50:e50[i],mac:mac[i],sig:sig[i],side,stop,target};
+}
+function card(x){
+ let cls=x.side==="SHORT"?"short":x.side==="WAIT"?"wait":"";
+ return `<article class="signal">
+ <h3>${x.s} <span class="tag ${cls}">${x.side}</span></h3>
+ <div class="metrics">
+ <div class="metric"><small>Reference Entry</small><b>${money(x.p)}</b></div>
+ <div class="metric"><small>RSI 14</small><b>${x.rv.toFixed(1)}</b></div>
+ <div class="metric"><small>EMA 20</small><b>${money(x.e20)}</b></div>
+ <div class="metric"><small>EMA 50</small><b>${money(x.e50)}</b></div>
+ <div class="metric"><small>MACD</small><b>${x.mac.toFixed(5)}</b></div>
+ <div class="metric"><small>Signal Line</small><b>${x.sig.toFixed(5)}</b></div>
+ <div class="metric"><small>Stop Loss*</small><b>${x.stop?money(x.stop):"—"}</b></div>
+ <div class="metric"><small>Take Profit*</small><b>${x.target?money(x.target):"—"}</b></div>
+ </div></article>`;
+}
+async function analyse(){
+ if(!markets.length)return;
+ el("signals").innerHTML='<div class="signal">Analysing candles...</div>';
+ let list=[symbol,...markets.filter(x=>x.symbol!==symbol).slice(0,2).map(x=>x.symbol)];
+ let results=await Promise.all(list.map(async s=>{
+  try{return await analyseOne(s)}catch(e){return {s,side:"WAIT",error:true}}
+ }));
+ el("signals").innerHTML=results.map(x=>x.error?
+ `<article class="signal"><h3>${x.s} <span class="tag wait">WAIT</span></h3>
+ <p class="muted">Data unavailable. Try refresh.</p></article>`:card(x)).join("");
+ lastAnalysis=Date.now();
+}
+el("pair").addEventListener("change",e=>choose(e.target.value));
+el("tf").addEventListener("change",e=>{interval=e.target.value;chart();analyse()});
+el("search").addEventListener("input",renderMarkets);
+el("rows").addEventListener("click",e=>{
+ const tr=e.target.closest("tr[data-symbol]");
+ if(tr)choose(tr.dataset.symbol);
+});
+el("refresh").addEventListener("click",loadMarkets);
 
-Upload karne ke baad mujhe **DONE** likhna.
+loadMarkets();
+setInterval(loadMarkets,30000);
+setInterval(()=>{if(Date.now()-lastAnalysis>55000)analyse()},60000);
+</script>
+</body>
+</html>
